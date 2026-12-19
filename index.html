@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard de Progresso</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
         :root {
             --primary: #800020;
@@ -338,6 +337,284 @@
             opacity: 0.08;
             pointer-events: none;
         }
+
+        /* Elementos exclusivos de impressão */
+        .print-only { display: none; }
+
+        /* --- IMPRESSÃO PROFISSIONAL A4 PAISAGEM (Ctrl+P / Imprimir) --- */
+        @page {
+            size: A4 landscape;
+            margin: 7mm 8mm 8mm 8mm;
+        }
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-shadow: none !important;
+                text-shadow: none !important;
+            }
+            html, body {
+                background: #fff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow: visible !important;
+                font-size: 8pt !important;
+            }
+            .header-container,
+            .tabs,
+            .table-toolbar,
+            #global-progress-bar,
+            #whatsapp-popup,
+            #map-container {
+                display: none !important;
+            }
+            .container {
+                max-width: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .print-only { display: block !important; }
+
+            /* Cabeçalho executivo bordô */
+            .print-header {
+                display: flex !important;
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                gap: 12px !important;
+                background: linear-gradient(125deg, #3E0010 0%, #800020 65%, #9C1233 100%) !important;
+                color: #fff !important;
+                padding: 7px 13px !important;
+                border-radius: 6px !important;
+                margin-bottom: 5px !important;
+            }
+            .print-eyebrow {
+                font-size: 7pt !important;
+                letter-spacing: 0.8px !important;
+                text-transform: uppercase !important;
+                opacity: 0.9 !important;
+                margin-bottom: 1px !important;
+            }
+            .print-title {
+                margin: 0 !important;
+                font-size: 14.5pt !important;
+                font-weight: 700 !important;
+                color: #fff !important;
+                line-height: 1.15 !important;
+            }
+            .print-sub {
+                font-size: 7.2pt !important;
+                opacity: 0.9 !important;
+                margin-top: 2px !important;
+            }
+            .print-badge {
+                display: inline-block !important;
+                background: rgba(255, 255, 255, 0.2) !important;
+                border: 0.8pt solid rgba(255, 255, 255, 0.5) !important;
+                color: #fff !important;
+                font-size: 7.5pt !important;
+                font-weight: 700 !important;
+                padding: 4px 10px !important;
+                border-radius: 999px !important;
+                text-transform: uppercase !important;
+                letter-spacing: 0.4px !important;
+                white-space: nowrap !important;
+            }
+
+            /* KPIs na impressão */
+            .print-kpis {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 7px !important;
+                margin-bottom: 5px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            .print-kpi {
+                border: 0.7pt solid #D1D5DB !important;
+                border-top: 2.5pt solid #800020 !important;
+                border-radius: 5px !important;
+                padding: 5px 9px !important;
+                background: #fff !important;
+            }
+            .print-kpi-label {
+                font-size: 6.4pt !important;
+                font-weight: 700 !important;
+                text-transform: uppercase !important;
+                letter-spacing: 0.4px !important;
+                color: #6B7280 !important;
+            }
+            .print-kpi-value {
+                font-size: 12.5pt !important;
+                font-weight: 800 !important;
+                color: #800020 !important;
+                margin-top: 1px !important;
+                line-height: 1.1 !important;
+                font-variant-numeric: tabular-nums !important;
+            }
+            .print-kpi-value.ok { color: #15803D !important; }
+            .print-kpi-value.warn { color: #B91C1C !important; }
+            .print-kpi-bar {
+                height: 5px !important;
+                background: #E5E7EB !important;
+                border-radius: 999px !important;
+                overflow: hidden !important;
+                margin-top: 4px !important;
+            }
+            .print-kpi-bar > span {
+                display: block !important;
+                height: 100% !important;
+                background: #16A34A !important;
+                border-radius: 999px !important;
+            }
+            .print-filter-bar {
+                font-size: 6.8pt !important;
+                color: #374151 !important;
+                padding: 3px 8px !important;
+                background: #F9FAFB !important;
+                border: 0.6pt solid #E5E7EB !important;
+                border-radius: 4px !important;
+                margin-bottom: 5px !important;
+            }
+
+            /* Aviso quando usuário aperta Ctrl+P na aba Mapa 3D */
+            .print-map-notice { display: none !important; }
+            #pdf-content[data-view="mapa"] .print-map-notice {
+                display: block !important;
+                border: 1pt dashed #800020 !important;
+                background: #FBF1F3 !important;
+                color: #3E0010 !important;
+                padding: 20px 24px !important;
+                border-radius: 8px !important;
+                text-align: center !important;
+                font-size: 10pt !important;
+                margin-top: 10px !important;
+            }
+            #pdf-content[data-view="mapa"] #content-area { display: none !important; }
+
+            /* Tabelas amplas, sem cortes e com cabeçalho repetido */
+            #content-area {
+                display: block !important;
+                gap: 0 !important;
+            }
+            .sector-card {
+                border: 0.7pt solid #D1D5DB !important;
+                border-radius: 5px !important;
+                overflow: visible !important;
+                margin-bottom: 5px !important;
+                background: #fff !important;
+            }
+            .sector-header {
+                background: #3E0010 !important;
+                color: #fff !important;
+                padding: 3.5px 8px !important;
+                font-size: 8pt !important;
+                font-weight: 700 !important;
+                border-radius: 4px 4px 0 0 !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+            .table-wrap {
+                overflow: visible !important;
+                width: 100% !important;
+            }
+            table {
+                width: 100% !important;
+                min-width: 0 !important;
+                table-layout: fixed !important;
+                border-collapse: collapse !important;
+            }
+            thead { display: table-header-group !important; }
+            tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            th {
+                background: #F3F4F6 !important;
+                color: #1F2937 !important;
+                font-size: 6.4pt !important;
+                font-weight: 700 !important;
+                padding: 2.8px 4px !important;
+                border-bottom: 0.8pt solid #9CA3AF !important;
+                letter-spacing: 0.2px !important;
+                white-space: nowrap !important;
+            }
+            th.num-col, td.num-col { text-align: right !important; }
+            td {
+                padding: 2.2px 4px !important;
+                font-size: 7pt !important;
+                line-height: 1.15 !important;
+                color: #111827 !important;
+                border-bottom: 0.5pt solid #E5E7EB !important;
+                overflow-wrap: break-word !important;
+                word-wrap: break-word !important;
+            }
+            tbody tr:nth-child(even) td { background: #FAFAFB !important; }
+            td.faltantes { color: #B91C1C !important; font-weight: 800 !important; }
+            .progress-container {
+                height: 10.5px !important;
+                border-radius: 6px !important;
+                background: #E5E7EB !important;
+                border: 0.4pt solid #D1D5DB !important;
+            }
+            .progress-text {
+                font-size: 6.2pt !important;
+                color: #111827 !important;
+                font-weight: 700 !important;
+            }
+
+            /* Proporção A4 Paisagem — 7 colunas (soma = 100%) */
+            col.c-range { width: 29%; }
+            col.c-setor { width: 7%; }
+            col.c-nome { width: 17%; }
+            col.c-total { width: 8.5%; }
+            col.c-cont { width: 9.5%; }
+            col.c-falt { width: 8%; }
+            col.c-prog { width: 21%; }
+
+            /* Aba Agrupar por Nome: 2 colunas estáveis na quebra de página */
+            #content-area.compact-view {
+                display: block !important;
+                column-count: 2 !important;
+                column-gap: 4.5mm !important;
+            }
+            #content-area.compact-view .sector-card {
+                display: inline-block !important;
+                width: 100% !important;
+                vertical-align: top !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                margin-bottom: 2.8mm !important;
+            }
+            #content-area.compact-view .sector-header {
+                padding: 3px 6px !important;
+                font-size: 7.2pt !important;
+            }
+            #content-area.compact-view th {
+                font-size: 5.2pt !important;
+                padding: 2.2px 3px !important;
+                white-space: normal !important;
+                line-height: 1.08 !important;
+                letter-spacing: 0 !important;
+            }
+            #content-area.compact-view td {
+                font-size: 6pt !important;
+                padding: 1.9px 3px !important;
+                line-height: 1.12 !important;
+            }
+            #content-area.compact-view .progress-container { height: 9.5px !important; }
+            #content-area.compact-view .progress-text { font-size: 5.2pt !important; }
+            #content-area.compact-view col.c-range { width: 25.5%; }
+            #content-area.compact-view col.c-setor { width: 7%; }
+            #content-area.compact-view col.c-nome { width: 14%; }
+            #content-area.compact-view col.c-total { width: 10.5%; }
+            #content-area.compact-view col.c-cont { width: 11%; }
+            #content-area.compact-view col.c-falt { width: 10.5%; }
+            #content-area.compact-view col.c-prog { width: 21.5%; }
+        }
     </style>
 </head>
 <body>
@@ -345,20 +622,46 @@
         <div>
             <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-light); margin-bottom: 4px;">Samack RGIS Aracaju-SE</div>
             <h1>Relatório de Progresso Dinâmico</h1>
-            <div style="font-size: 0.75rem; color: #888; margin-top: 5px;">Última atualização: 19/12/2026 às 10:43:06</div>
+            <div style="font-size: 0.75rem; color: #888; margin-top: 5px;">Última atualização: 19/12/2026 às 14:27:05</div>
         </div>
         
         
         
-        <button id="btn-download" class="download-btn" onclick="downloadPDF()">📥 Baixar PDF</button>
+        <button id="btn-download" class="download-btn" onclick="printReport()">🖨 Imprimir / PDF</button>
     </div>
 
-    <div class="container" id="pdf-content">
-        <!-- Título que aparece só no PDF gerado -->
-        <div style="display:none; margin-bottom: 20px;" id="pdf-title">
-            <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-light); margin-bottom: 4px;">Samack RGIS Aracaju-SE</div>
-            <h1 style="margin: 0;">Relatório de Progresso Dinâmico</h1>
-            <div style="font-size: 0.75rem; color: #888; margin-top: 5px;">Última atualização: 19/12/2026 às 10:43:06</div>
+    <div class="container" id="pdf-content" data-view="mapa">
+        <!-- Cabeçalho executivo exclusivo da impressão (A4 Paisagem) -->
+        <div class="print-only" id="print-header-block">
+            <div class="print-header">
+                <div>
+                    <div class="print-eyebrow" id="print-eyebrow">Samack RGIS</div>
+                    <h1 class="print-title" id="print-title">Relatório de Progresso Dinâmico</h1>
+                    <div class="print-sub">Última atualização: 19/12/2026 às 14:27:05</div>
+                </div>
+                <span class="print-badge" id="print-view-badge">Mapa 3D</span>
+            </div>
+            <div class="print-kpis">
+                <div class="print-kpi">
+                    <div class="print-kpi-label">Progresso Geral</div>
+                    <div class="print-kpi-value ok" id="pk-percent">0.00%</div>
+                    <div class="print-kpi-bar"><span id="pk-bar" style="width: 0%;"></span></div>
+                </div>
+                <div class="print-kpi">
+                    <div class="print-kpi-label">Áreas Contadas / Total</div>
+                    <div class="print-kpi-value" id="pk-fraction">0 / 0</div>
+                </div>
+                <div class="print-kpi">
+                    <div class="print-kpi-label">Áreas Faltantes</div>
+                    <div class="print-kpi-value warn" id="pk-missing">0</div>
+                </div>
+            </div>
+            <div class="print-filter-bar" id="print-filter-bar">Exibição: Todos os registros</div>
+        </div>
+        <div class="print-only print-map-notice">
+            <strong>Mapa 3D interativo</strong> — para imprimir o relatório em folha A4 Paisagem, selecione as abas
+            <strong>Agrupar por Setor</strong>, <strong>Agrupar por Nome</strong> ou <strong>Ordenar por Progresso Geral</strong>
+            e pressione <strong>Ctrl+P</strong> (ou clique em <strong>Imprimir / PDF</strong>).
         </div>
 
         <!-- Controles de Visualização -->
@@ -395,7 +698,7 @@
 
         <!-- Mapa 3D Container -->
         <div id="map-container" style="width: 100%; height: 75vh; min-height: 500px; margin-bottom: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" data-html2canvas-ignore="true">
-            <iframe src="mapa_3d/index.html?v=1797687786" style="width: 100%; height: 100%; border: none;"></iframe>
+            <iframe src="mapa_3d/index.html?v=1797701225" style="width: 100%; height: 100%; border: none;"></iframe>
         </div>
 
         <!-- Onde os dados serão injetados -->
@@ -430,7 +733,7 @@
             });
         }
 
-        const generationDate = "19/12/2026 às 10:43:06"; 
+        const generationDate = "19/12/2026 às 14:27:05"; 
         let currentViewName = '';
         let currentViewType = 'mapa';
 
@@ -468,9 +771,9 @@
                     <td>${r.Range_Full}</td>
                     <td>${r.Setor}</td>
                     <td>${r.Categoria}</td>
-                    <td>${r.Total_Area}</td>
-                    <td>${r.Areas_Contadas}</td>
-                    <td class="${r.Areas_Faltantes > 0 ? 'faltantes' : ''}">${r.Areas_Faltantes}</td>
+                    <td class="num-col">${r.Total_Area}</td>
+                    <td class="num-col">${r.Areas_Contadas}</td>
+                    <td class="num-col ${r.Areas_Faltantes > 0 ? 'faltantes' : ''}">${r.Areas_Faltantes}</td>
                     <td>
                         <div class="progress-container">
                             <div class="progress-bar" style="width: ${r.Progresso_Num}%; background-color: ${getProgressBarColor(r.Progresso_Num)};"></div>
@@ -481,17 +784,26 @@
             `).join('');
 
             return `
-                <div style="overflow-x: auto; width: 100%;">
+                <div class="table-wrap" style="overflow-x: auto; width: 100%;">
                     <table style="min-width: 600px;">
+                        <colgroup>
+                            <col class="c-range">
+                            <col class="c-setor">
+                            <col class="c-nome">
+                            <col class="c-total">
+                            <col class="c-cont">
+                            <col class="c-falt">
+                            <col class="c-prog">
+                        </colgroup>
                         <thead>
                             <tr>
-                                <th width="25%">Range</th>
-                                <th width="8%">Setor</th>
-                                <th width="15%">Nome</th>
-                                <th width="10%">Total Área</th>
-                                <th width="10%">Áreas Contadas</th>
-                                <th width="10%">Faltantes</th>
-                                <th width="22%">Progresso</th>
+                                <th>Range</th>
+                                <th>Setor</th>
+                                <th>Nome</th>
+                                <th class="num-col">Total Área</th>
+                                <th class="num-col">Contadas</th>
+                                <th class="num-col">Faltantes</th>
+                                <th>Progresso</th>
                             </tr>
                         </thead>
                         <tbody>${tbody}</tbody>
@@ -502,6 +814,8 @@
 
         function renderView(viewType, triggerBtn = null) {
             currentViewType = viewType;
+            const pdfContainer = document.getElementById('pdf-content');
+            if (pdfContainer) pdfContainer.setAttribute('data-view', viewType);
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 const isMatch = triggerBtn ? (btn === triggerBtn) : (btn.dataset.view === viewType);
                 btn.classList.toggle('active', isMatch);
@@ -595,38 +909,64 @@
             }
         }
 
-        function downloadPDF() {
-            const element = document.getElementById('pdf-content');
-            const title = document.getElementById('pdf-title');
-            
-            // Atualizar o título para incluir a aba atual
-            const titleH1 = title.querySelector('h1');
-            if (titleH1 && currentViewName) {
-                titleH1.innerText = `Relatório Dinâmico - ${currentViewName}`;
-            }
+        function syncPrintMeta() {
+            const client = (reportMeta && reportMeta.client_name) ? reportMeta.client_name.trim() : '';
+            const store = (reportMeta && reportMeta.store_number) ? String(reportMeta.store_number).trim() : '';
+            const district = (reportMeta && reportMeta.district_number) ? String(reportMeta.district_number).trim() : '';
+            const eyebrowParts = [`Samack RGIS${district ? ' ' + district : ''}`];
+            if (client || store) eyebrowParts.push([client, store].filter(Boolean).join(' '));
+            const elEyebrow = document.getElementById('print-eyebrow');
+            if (elEyebrow) elEyebrow.textContent = eyebrowParts.join(' · ');
 
-            // Mostrar título apenas para o PDF
-            title.style.display = 'block';
-
-            let safeDate = generationDate.replace(/:/g, '-').replace(/\//g, '-');
-            const opt = {
-                margin:       10,
-                filename:     `Relatório ${currentViewName} (${safeDate}).pdf`,
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true },
-                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' },
-                pagebreak:    { mode: ['css', 'legacy'] }
+            const viewLabels = {
+                mapa: 'Mapa 3D',
+                setor: 'Agrupado por Setor',
+                categoria: 'Agrupado por Nome',
+                progresso: 'Ordenado por Progresso Geral'
             };
+            const elBadge = document.getElementById('print-view-badge');
+            if (elBadge) elBadge.textContent = viewLabels[currentViewType] || currentViewName || 'Relatório';
 
-            // Gerar o PDF usando html2pdf
-            html2pdf().set(opt).from(element).save().then(() => {
-                // Esconder título novamente após gerar o PDF
-                title.style.display = 'none';
-            });
+            const filtered = getFilteredData();
+            const totArea = reportData.reduce((a, r) => a + (Number(r.Total_Area) || 0), 0);
+            const totCont = reportData.reduce((a, r) => a + (Number(r.Areas_Contadas) || 0), 0);
+            const totMiss = Math.max(0, totArea - totCont);
+            const pct = totArea > 0 ? ((totCont / totArea) * 100).toFixed(2) + '%' : '0.00%';
+
+            const elPct = document.getElementById('pk-percent');
+            const elBar = document.getElementById('pk-bar');
+            const elFrac = document.getElementById('pk-fraction');
+            const elMiss = document.getElementById('pk-missing');
+            if (elPct) elPct.textContent = pct;
+            if (elBar) elBar.style.width = pct;
+            if (elFrac) elFrac.textContent = `${totCont} / ${totArea}`;
+            if (elMiss) elMiss.textContent = `${totMiss}`;
+
+            const queryInput = document.getElementById('table-filter-input');
+            const onlyMissingCheck = document.getElementById('only-missing-check');
+            const q = queryInput ? queryInput.value.trim() : '';
+            const onlyMiss = onlyMissingCheck ? onlyMissingCheck.checked : false;
+            const filterParts = [];
+            if (onlyMiss) filterParts.push('Somente áreas faltantes');
+            if (q) filterParts.push(`Busca: "${q}"`);
+            const fMiss = filtered.reduce((a, r) => a + (Number(r.Areas_Faltantes) || 0), 0);
+            const filterText = filterParts.length
+                ? `Filtros ativos: ${filterParts.join(' · ')} — ${filtered.length} registro(s), ${fMiss} área(s) faltante(s)`
+                : `Exibição: Todos os ${filtered.length} registro(s) · ${fMiss} área(s) faltante(s)`;
+            const elFilter = document.getElementById('print-filter-bar');
+            if (elFilter) elFilter.textContent = filterText;
         }
+
+        function printReport() {
+            syncPrintMeta();
+            window.print();
+        }
+
+        window.addEventListener('beforeprint', syncPrintMeta);
 
         window.onload = () => {
             renderView('mapa');
+            syncPrintMeta();
         };
 
         // Escutar quando o mapa 3D disser que está pronto
