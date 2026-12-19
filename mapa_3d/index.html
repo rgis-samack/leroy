@@ -2,18 +2,10 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Leroy Merlin - Mapa 3D</title>
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <!-- GSAP for animations -->
+    <link rel="stylesheet" href="css/style.css?v=20261219">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-    <!-- Import maps polyfill -->
-    <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
-
     <script type="importmap">
         {
             "imports": {
@@ -24,39 +16,58 @@
     </script>
 </head>
 <body>
-
-    <!-- Container for the 3D Canvas -->
+    <!-- Container 3D -->
     <div id="canvas-container"></div>
-
-    <!-- Watermark Logo Leroy Merlin -->
-    <div id="watermark">
-        <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="100,0 20,70 180,70" fill="#78B833" />
-            <text x="100" y="85" font-family="Arial Black, sans-serif" font-weight="900" font-size="14" fill="#78B833" text-anchor="middle">LEROY</text>
-            <text x="100" y="100" font-family="Arial Black, sans-serif" font-weight="900" font-size="14" fill="#78B833" text-anchor="middle">MERLIN</text>
-        </svg>
+    <div id="webgl-fallback" class="hidden">
+        <strong>Seu navegador não conseguiu iniciar o Mapa 3D.</strong>
+        <span>Use as abas em tabela do relatório ou atualize o navegador (Chrome, Edge, Safari ou Firefox).</span>
     </div>
 
-
-    <!-- Sector List (Right Side) -->
-    <div id="sector-list-container">
-        <h3 class="list-title">Navegação Rápida</h3>
-        <div id="sector-list"></div>
-    </div>
-
-    <!-- UI Overlay: Search -->
-    <div id="search-container">
-        <div class="search-box">
-            <input type="text" id="search-input" placeholder="Pesquisar setor (ex: Pintura)">
-            <button id="search-btn">🔍</button>
+    <!-- Layout Superior (inicia em branco até receber os dados extraídos do PDF) -->
+    <div class="hud-top">
+        <div class="brand-badge">
+            <span class="brand-tri" aria-hidden="true"></span>
+            <div class="brand-texts">
+                <div class="brand-name" id="brand-title">LEROY MERLIN</div>
+                <div class="brand-sub" id="brand-sub">Samack RGIS</div>
+            </div>
         </div>
-        <div id="search-results" class="hidden"></div>
+
+        <div class="kpi-strip">
+            <div class="kpi-item">
+                <span class="kpi-label">Progresso</span>
+                <span class="kpi-val green" id="kpi-pct">—</span>
+            </div>
+            <div class="kpi-sep"></div>
+            <div class="kpi-item">
+                <span class="kpi-label">Contadas</span>
+                <span class="kpi-val" id="kpi-counted">0/0</span>
+            </div>
+            <div class="kpi-sep"></div>
+            <div class="kpi-item">
+                <span class="kpi-label">Faltantes</span>
+                <span class="kpi-val red" id="kpi-missing">0</span>
+            </div>
+            <div class="kpi-sep"></div>
+            <div class="kpi-item">
+                <span class="kpi-label">Setores 100%</span>
+                <span class="kpi-val" id="kpi-done">0/15</span>
+            </div>
+        </div>
+
+        <div class="view-controls">
+            <button class="pill-btn active" data-view="front" title="Vista Entrada da Loja">Entrada</button>
+            <button class="pill-btn" data-view="iso" title="Vista Perspectiva">Perspectiva</button>
+            <button class="pill-btn" data-view="top" title="Vista Superior">Planta</button>
+            <button class="pill-btn" id="btn-tour" title="Iniciar/Pausar Tour Automático">▶ Tour</button>
+            <button class="pill-btn mobile-only" id="btn-toggle-list" title="Mostrar ou ocultar setores">Setores</button>
+        </div>
     </div>
 
-    <!-- UI Overlay: Sidebar Panel -->
+    <!-- Painel de Informações do Setor (esquerda no PC / bottom-sheet no celular) -->
     <div id="sidebar-panel" class="hidden">
-        <button id="close-btn">&times;</button>
-        <h2 id="sector-title">Nome do Setor</h2>
+        <button id="close-btn" aria-label="Fechar painel">&times;</button>
+        <h2 id="sector-title"></h2>
         <div class="panel-content">
             <div class="stat-box">
                 <span class="stat-label">Áreas Faltantes:</span>
@@ -66,12 +77,21 @@
                 <span class="stat-label">Progresso Atual:</span>
                 <span id="sector-progresso" class="stat-value" style="color: var(--primary);">0%</span>
             </div>
-            <div id="sector-breakdown" style="margin: 15px 0; max-height: 200px; overflow-y: auto; font-size: 0.8rem; background: #f9f9f9; border-radius: 4px; padding: 8px;"></div>
-
+            <div id="sector-breakdown"></div>
         </div>
     </div>
 
-    <!-- Main Module Script -->
-    <script type="module" src="js/main.js"></script>
+    <!-- Navegação Rápida (direita no PC / gaveta recolhível no celular) -->
+    <div id="sector-list-container">
+        <div class="list-header">
+            <h3 class="list-title">Navegação Rápida</h3>
+            <button id="btn-close-list" class="mobile-only" aria-label="Fechar lista">&times;</button>
+        </div>
+        <div id="sector-list"></div>
+    </div>
+
+    <div id="hover-tooltip" class="hidden"></div>
+
+    <script type="module" src="js/main.js?v=20261219"></script>
 </body>
 </html>
