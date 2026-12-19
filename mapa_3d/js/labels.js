@@ -1,6 +1,18 @@
 import * as THREE from 'three';
 
+let labelSprites = [];
+
 export function createLabels(scene, sectorsData) {
+    // Limpar sprites anteriores para evitar sobreposição e vazamento de textura WebGL
+    labelSprites.forEach(sprite => {
+        scene.remove(sprite);
+        if (sprite.material) {
+            if (sprite.material.map) sprite.material.map.dispose();
+            sprite.material.dispose();
+        }
+    });
+    labelSprites = [];
+
     sectorsData.forEach(sector => {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
@@ -66,5 +78,6 @@ export function createLabels(scene, sectorsData) {
         sprite.renderOrder = 999; // Always on top
         
         scene.add(sprite);
+        labelSprites.push(sprite);
     });
 }
