@@ -1,4 +1,4 @@
-import { normalizeText } from './store_config.js?v=20261219';
+import { normalizeText } from './store_config.js?v=20261219b';
 
 /**
  * Cruza os registros do PDF (REPORT_DATA) com os 15 setores sem o bug antigo

@@ -4,8 +4,8 @@ import {
     STORE_BOUNDS,
     MAIN_AISLES_X,
     MAIN_AISLES_Z,
-} from './store_config.js?v=20261219';
-import { applyReportDataToSectors, connectDataBridge } from './bridge.js?v=20261219';
+} from './store_config.js?v=20261219b';
+import { applyReportDataToSectors, connectDataBridge } from './bridge.js?v=20261219b';
 
 // ---- Compatibilidade & Perfil de Desempenho ----
 const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 768;
@@ -1314,11 +1314,11 @@ tourBtn.onclick = e => {
     }
 };
 
-['mousemove', 'keydown', 'mousedown', 'touchstart', 'wheel'].forEach(evt => {
+// Apenas clique/toque real na tela ou mapa 3D (ou scroll/tecla) pausa o Tour;
+// mover o mouse por cima NÃO interrompe o Tour!
+['pointerdown', 'wheel', 'keydown'].forEach(evt => {
     window.addEventListener(evt, e => {
-        // Ignora eventos no próprio botão Tour ou mousemove na barra superior para permitir clicar em "⏸ Tour" sem conflito
         if (tourBtn && e.target && tourBtn.contains(e.target)) return;
-        if (evt === 'mousemove' && e.target && e.target.closest && e.target.closest('.hud-top')) return;
         resetIdleTimer();
     }, { passive: true });
 });
